@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi SHB Ekonomi Kelas 10</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in-up': 'fadeInUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+
+  <!-- ================= SCREEN: START ================= -->
+  <div id="screen-start" class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-3xl w-full bg-slate-800 p-8 md:p-12 rounded-2xl shadow-2xl text-center border border-slate-700 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+      
+      <div class="mb-6 flex justify-center">
+         <svg class="w-20 h-20 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </div>
+      
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">
+        Simulasi SAT Ekonomi
+      </h1>
+      <h2 class="text-lg md:text-xl text-teal-300 font-semibold mb-6">
+        Materi: Lembaga Jasa Keuangan & Sistem Pembayaran
+      </h2>
+      
+      <div class="bg-slate-700/50 rounded-xl p-6 mb-8 text-left max-w-xl mx-auto border border-slate-600">
+        <h3 class="font-bold text-white mb-3">📋 Instruksi Latihan:</h3>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300">
+          <li>Terdiri dari <strong>40 Soal Pilihan Ganda</strong> dan <strong>5 Soal Uraian</strong>.</li>
+          <li>Soal disesuaikan dengan materi Bank Sentral, OJK, Perbankan, Pasar Modal, dan IKNB.</li>
+          <li>Terdapat pembahasan otomatis setelah menjawab setiap soal pilihan ganda.</li>
+          <li>Kerjakan dengan cermat untuk mendapatkan skor maksimal.</li>
+        </ul>
+      </div>
+
+      <button onclick="startQuiz()" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg shadow-teal-500/30 transition transform hover:-translate-y-1">
+        Mulai Latihan Sekarang
+      </button>
+      
+      <p class="mt-8 text-xs text-slate-500">
+        Sumber: Latsol SHB Ekonomi
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: QUIZ ================= -->
+  <div id="screen-quiz" class="hidden min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Header & Progress -->
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <span id="quiz-category" class="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-900/30 px-3 py-1 rounded-full">
+            Kategori
+          </span>
+        </div>
+        <div id="quiz-progress-text" class="text-sm font-semibold text-slate-400">
+          Soal 1 / 40
+        </div>
+      </div>
+      <div class="w-full bg-slate-800 rounded-full h-2 mb-8 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl shadow-xl overflow-hidden mb-6">
+        
+        <!-- Stimulus Box (Hidden if empty) -->
+        <div id="quiz-stimulus-container" class="bg-slate-700/30 p-5 md:p-8 border-b border-slate-700 text-slate-300 hidden">
+          <div class="flex gap-3 mb-3 items-center">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <h3 class="font-semibold text-white">Kasus / Stimulus</h3>
+          </div>
+          <p id="quiz-stimulus" class="whitespace-pre-wrap leading-relaxed text-sm md:text-base font-mono"></p>
+        </div>
+
+        <!-- Question Box -->
+        <div class="p-5 md:p-8">
+          <h2 id="quiz-question" class="text-xl md:text-2xl font-semibold mb-6 leading-snug text-white">
+            Pertanyaan
+          </h2>
+
+          <!-- Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Options will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback & Next Button -->
+      <div id="quiz-feedback-container" class="hidden animate-fade-in-up">
+        <div id="quiz-feedback-box" class="p-6 rounded-2xl border mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div id="quiz-feedback-icon"></div>
+            <h3 id="quiz-feedback-title" class="font-bold text-lg"></h3>
+          </div>
+          <div class="pl-10">
+            <p id="quiz-feedback-text" class="opacity-90 leading-relaxed text-sm md:text-base"></p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pb-12">
+          <button onclick="handleNextQuestion()" id="quiz-next-btn" class="bg-teal-600 hover:bg-teal-500 text-white px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition">
+            Soal Berikutnya
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: RESULT ================= -->
+  <div id="screen-result" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-2xl w-full bg-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl text-center border border-slate-700">
+      
+      <h2 class="text-3xl font-bold mb-8 text-white">Latihan Selesai! 🎉</h2>
+      
+      <div class="relative w-48 h-48 mx-auto mb-8">
+        <svg class="w-full h-full" viewBox="0 0 36 36">
+          <path class="text-slate-700" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <path id="result-circle" class="text-teal-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="result-score" class="text-5xl font-black text-white">0</span>
+          <span class="text-sm text-slate-400 mt-1">dari 100</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-700/30 rounded-xl p-6 mb-8 border border-slate-600">
+        <p class="text-lg">
+          Kamu menjawab benar <strong id="result-correct" class="text-emerald-400 text-xl">0</strong> dari <strong id="result-total" class="text-teal-400 text-xl">40</strong> soal Pilihan Ganda.
+        </p>
+        <p id="result-message" class="mt-3 text-slate-400 italic">
+          Message
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="goToEssay()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition">
+          Lanjut ke Soal Uraian 📝
+        </button>
+        <button onclick="startQuiz()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition">
+          Ulangi Pilihan Ganda 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: ESSAY ================= -->
+  <div id="screen-essay" class="hidden min-h-screen py-10 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-2">Bagian B: Soal Uraian</h2>
+          <p class="text-slate-400">Kerjakan soal-soal berikut dengan cermat dan teliti.</p>
+        </div>
+        <button onclick="toggleEssayAnswers()" id="essay-toggle-btn" class="border border-teal-500 text-teal-400 hover:bg-teal-500/10 px-5 py-2 rounded-full font-medium transition self-start">
+          Lihat Kunci Jawaban
+        </button>
+      </div>
+
+      <div id="essay-container" class="space-y-6">
+        <!-- Essays will be injected here -->
+      </div>
+
+      <div class="mt-10 mb-20 text-center">
+        <button onclick="goHome()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l-7 7m7-7H3"></path></svg>
+          Kembali ke Beranda Utama
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATA SOAL PILIHAN GANDA EKONOMI (40 SOAL) ---
+    const questionsData = [
+      {
+        id: 1,
+        category: "Kebijakan Moneter",
+        stimulus: "Pemerintah menyadari bahwa tingkat inflasi nasional dalam kuartal terakhir mencapai angka 5,8%, yang mengancam daya beli masyarakat. Bank Indonesia sebagai otoritas moneter merespons dengan kebijakan kontraktif.",
+        question: "Instrumen kebijakan moneter yang paling tepat dan logis diterapkan oleh Bank Indonesia dalam mengatasi skenario makroekonomi tersebut adalah...",
+        options: [
+          { key: "A", text: "Menurunkan tingkat suku bunga acuan (BI Rate) agar masyarakat lebih mudah mendapatkan akses kredit konsumsi." },
+          { key: "B", text: "Menurunkan cadangan kas minimum (Cash Ratio) bagi bank umum untuk menjaga stabilitas cadangan devisa nasional." },
+          { key: "C", text: "Menjual Sertifikat Bank Indonesia (SBI) di pasar uang untuk menyerap kelebihan likuiditas yang beredar di masyarakat." },
+          { key: "D", text: "Mempermudah syarat pemberian kredit kepada pelaku UMKM agar sektor riil dapat menyerap kelebihan uang beredar." },
+          { key: "E", text: "Menambah pasokan uang kartal ke dalam sistem pembayaran nasional agar transaksi masyarakat tetap berjalan lancar." }
+        ],
+        correct: "C",
+        explanation: "Untuk mengatasi inflasi (kelebihan uang beredar), BI menerapkan kebijakan moneter kontraktif (tight money policy). Menjual surat berharga (Operasi Pasar Terbuka) akan menarik uang dari masyarakat masuk ke bank sentral, sehingga jumlah uang beredar berkurang. Opsi A, B, dan D adalah kebijakan ekspansif. Opsi E justru akan memperparah inflasi."
+      },
+      {
+        id: 2,
+        category: "Bank Sentral vs Bank Umum",
+        stimulus: "Di suatu negara, terdapat sebuah lembaga yang tidak melayani pembukaan rekening tabungan harian bagi masyarakat sipil, namun lembaga ini rutin menetapkan arah kebijakan moneter dan menjaga kelancaran sistem pembayaran nasional.",
+        question: "Berdasarkan deskripsi tersebut, perbedaan paling mendasar antara lembaga yang dimaksud dengan bank umum adalah...",
+        options: [
+          { key: "A", text: "Lembaga tersebut berfungsi menciptakan uang giral, sedangkan bank umum hanya mencetak uang kartal." },
+          { key: "B", text: "Lembaga tersebut bertugas menghimpun dana masyarakat, sedangkan bank umum menyalurkan kredit kepada negara." },
+          { key: "C", text: "Lembaga tersebut bertujuan mencapai keuntungan maksimal, sedangkan bank umum berfokus pada stabilitas inflasi." },
+          { key: "D", text: "Lembaga tersebut bertugas menjaga stabilitas nilai mata uang, sedangkan bank umum bertindak sebagai perantara keuangan masyarakat." },
+          { key: "E", text: "Lembaga tersebut berada di bawah naungan Kementerian Keuangan, sedangkan bank umum berdiri sebagai entitas swasta yang independen." }
+        ],
+        correct: "D",
+        explanation: "Lembaga yang dideskripsikan adalah Bank Sentral (Bank Indonesia). Bank Indonesia tidak melayani nasabah individu/masyarakat umum, melainkan menjaga stabilitas nilai rupiah, mengatur sistem pembayaran, dan kebijakan moneter. Sebaliknya, bank umum bertindak sebagai financial intermediary (menghimpun dan menyalurkan dana masyarakat)."
+      },
+      {
+        id: 3,
+        category: "Sistem Pembayaran",
+        stimulus: "PT Mahakarya Infrastruktur harus melakukan transfer dana sebesar Rp 5 Miliar kepada supplier baja pada hari ini juga sebelum pukul 12.00 WIB untuk menghindari penundaan pengiriman material proyek strategis nasional.",
+        question: "Infrastruktur sistem pembayaran dari Bank Indonesia yang paling tepat digunakan untuk mengakomodasi kebutuhan transaksi korporasi tersebut adalah...",
+        options: [
+          { key: "A", text: "Sistem Kliring Nasional Bank Indonesia (SKNBI)" },
+          { key: "B", text: "Bank Indonesia Real Time Gross Settlement (BI-RTGS)" },
+          { key: "C", text: "Bank Indonesia Scripless Securities Settlement System (BI-SSSS)" },
+          { key: "D", text: "Gerbang Pembayaran Nasional (GPN)" },
+          { key: "E", text: "Quick Response Code Indonesian Standard (QRIS)" }
+        ],
+        correct: "B",
+        explanation: "BI-RTGS adalah sistem transfer dana elektronik antarbank dalam mata uang rupiah yang penyelesaiannya dilakukan seketika per transaksi secara individual (real-time). Sistem ini ditujukan untuk transaksi bernilai besar (high value payment system), di atas Rp100 juta, dan bersifat segera (urgent). SKNBI (Opsi A) digunakan untuk transaksi ritel dengan nominal lebih kecil dan penyelesaiannya membutuhkan waktu kliring."
+      },
+      {
+        id: 4,
+        category: "Peran Bank Indonesia",
+        stimulus: "Dalam penerapan Blueprint Sistem Pembayaran Indonesia 2025, Bank Indonesia mengeluarkan standardisasi keamanan bagi industri dompet digital (e-wallet) di Indonesia, sekaligus memastikan seluruh pihak yang beroperasi telah melalui tahap verifikasi perizinan.",
+        question: "Tindakan yang dilakukan oleh Bank Indonesia tersebut secara spesifik menunjukkan peranannya sebagai...",
+        options: [
+          { key: "A", text: "Fasilitator" },
+          { key: "B", text: "Operator" },
+          { key: "C", text: "Regulator" },
+          { key: "D", text: "Katalisator" },
+          { key: "E", text: "Pengguna (User)" }
+        ],
+        correct: "C",
+        explanation: "Peran BI sebagai Regulator mencakup pembuatan kebijakan, penyusunan standardisasi, penerbitan aturan, serta perizinan pihak-pihak yang menyelenggarakan sistem pembayaran. Sebagai operator, BI mengoperasikan infrastruktur seperti BI-RTGS dan SKNBI."
+      },
+      {
+        id: 5,
+        category: "Keamanan Uang",
+        stimulus: "Seorang pedagang kelontong menerima uang pecahan Rp100.000,00 dari pembeli. Untuk memastikan keaslian uang tersebut, pedagang mengarahkan uang kertas tersebut ke arah sumber cahaya matahari.",
+        question: "Ciri-ciri fisik keamanan uang rupiah (security features) yang secara spesifik hanya akan terlihat jelas apabila dilakukan tindakan \"diterawang\" pada skenario di atas adalah...",
+        options: [
+          { key: "A", text: "Tinta yang berubah warna (Optical Variable Ink) dan benang pengaman (Security Thread)." },
+          { key: "B", text: "Tanda air (Watermark), Electrotype, dan gambar saling isi (Rectoverso)." },
+          { key: "C", text: "Cetakan terasa kasar pada gambar pahlawan dan nominal angka (Intaglio)." },
+          { key: "D", text: "Tulisan mikro (Microtext) dan gambar tersembunyi (Latent Image)." },
+          { key: "E", text: "Tinta kasat mata yang memendar di bawah sinar ultraviolet." }
+        ],
+        correct: "B",
+        explanation: "Berdasarkan kampanye 3D (Dilihat, Diraba, Diterawang). Saat diterawang ke arah cahaya, tanda air (gambar pahlawan), electrotype (ornamen/logo), dan gambar saling isi (rectoverso logo BI yang saling mengisi dengan presisi) akan terlihat utuh. Opsi C adalah untuk teknik \"Diraba\". Opsi A dan D adalah untuk teknik \"Dilihat\" dengan memiringkan uang."
+      },
+      {
+        id: 6,
+        category: "Fungsi Uang",
+        stimulus: "Ibu Siti pergi ke pasar tradisional untuk membeli kebutuhan pokok bulanan. Ia melihat label harga 1 kg daging sapi tertulis Rp130.000,00. Ibu Siti kemudian menyerahkan dua lembar pecahan Rp100.000,00 dan menerima kembalian Rp70.000,00 beserta daging sapi yang dibelinya.",
+        question: "Berdasarkan ilustrasi di atas, fungsi asli uang secara berturut-turut ditunjukkan pada aktivitas...",
+        options: [
+          { key: "A", text: "Menyimpan kekayaan dan alat pembayaran utang piutang." },
+          { key: "B", text: "Memindahkan kekayaan dan standar pencicilan utang masa depan." },
+          { key: "C", text: "Mendorong kegiatan ekonomi dan penimbun kekayaan aset." },
+          { key: "D", text: "Satuan hitung (menunjukkan harga barang) dan alat tukar (saat transaksi jual beli)." },
+          { key: "E", text: "Alat pembayaran yang sah dan alat pembentukan serta pemindahan modal." }
+        ],
+        correct: "D",
+        explanation: "Fungsi asli uang hanya ada dua: sebagai satuan hitung (unit of account) yang tercermin dari label harga daging sapi senilai Rp130.000,00, dan sebagai alat tukar (medium of exchange) saat Ibu Siti membayar daging sapi dengan uangnya. Opsi lainnya merupakan fungsi turunan uang."
+      },
+      {
+        id: 7,
+        category: "Alat Pembayaran Non-Tunai",
+        stimulus: "Dalam ekosistem Less Cash Society, instrumen pembayaran nontunai terbagi atas yang berbasis warkat (kertas) dan elektronik (kartu/server). Berikut adalah daftar instrumen:\n(1) Bilyet Giro\n(2) Kartu Kredit\n(3) Nota Debit\n(4) E-Money (Uang Elektronik)\n(5) Cek",
+        question: "Pengelompokan yang paling tepat antara alat pembayaran berbasis kertas (paper-based) dan berbasis kartu/elektronik adalah...",
+        options: [
+          { key: "A", text: "Berbasis kertas: (1), (2), (5); Berbasis kartu: (3), (4)" },
+          { key: "B", text: "Berbasis kertas: (1), (3), (5); Berbasis kartu: (2), (4)" },
+          { key: "C", text: "Berbasis kertas: (2), (4), (5); Berbasis kartu: (1), (3)" },
+          { key: "D", text: "Berbasis kertas: (3), (4), (5); Berbasis kartu: (1), (2)" },
+          { key: "E", text: "Berbasis kertas: (1), (4), (5); Berbasis kartu: (2), (3)" }
+        ],
+        correct: "B",
+        explanation: "Instrumen berbasis kertas (paper-based) meliputi Cek, Bilyet Giro, Nota Debit, dan Nota Kredit. Sementara instrumen elektronik/berbasis kartu meliputi Kartu Debit, Kartu Kredit (APMK), serta e-money."
+      },
+      {
+        id: 8,
+        category: "Alat Pembayaran Warkat",
+        stimulus: "Perusahaan A membayar tagihan bahan baku kepada Perusahaan B menggunakan cek, sedangkan Perusahaan C membayar tagihannya kepada Perusahaan D menggunakan bilyet giro.",
+        question: "Perbedaan mendasar antara cek dan bilyet giro dari segi pencairan dana oleh penerima adalah...",
+        options: [
+          { key: "A", text: "Cek dapat diuangkan baik secara tunai maupun pemindahbukuan, sedangkan bilyet giro hanya dapat diproses melalui pemindahbukuan ke rekening." },
+          { key: "B", text: "Cek memiliki masa tenggang pencairan maksimal 7 hari kerja, sedangkan bilyet giro tidak memiliki masa kedaluwarsa." },
+          { key: "C", text: "Cek hanya bisa diterbitkan oleh bank milik pemerintah, sedangkan bilyet giro diterbitkan secara eksklusif oleh lembaga non-bank." },
+          { key: "D", text: "Cek memerlukan jaminan agunan fisik saat pencairan di teller, sedangkan bilyet giro membutuhkan materai senilai besaran transfer." },
+          { key: "E", text: "Cek dibayarkan bersyarat menunggu persetujuan otoritas BI, sedangkan bilyet giro dibayarkan tanpa syarat mutlak." }
+        ],
+        correct: "A",
+        explanation: "Cek adalah surat perintah tanpa syarat untuk membayarkan sejumlah dana, dan dapat dicairkan langsung berupa uang tunai di bank atau dipindahbukukan. Bilyet giro adalah surat perintah untuk memindahbukukan dana dari rekening penarik ke rekening penerima (tidak bisa dicairkan menjadi uang tunai di loket)."
+      },
+      {
+        id: 9,
+        category: "Otoritas Jasa Keuangan (OJK)",
+        stimulus: "Otoritas Jasa Keuangan (OJK) berstatus sebagai lembaga independen. Untuk menjamin kebebasannya secara finansial dan manajerial dari pengaruh politik, OJK harus memiliki sumber anggaran operasional yang terjamin secara hukum.",
+        question: "Berdasarkan UU No. 21 Tahun 2011, dari manakah sumber pendanaan utama OJK berasal?",
+        options: [
+          { key: "A", text: "Sepenuhnya dari Anggaran Pendapatan dan Belanja Negara (APBN) tanpa ada sumber lain yang diperbolehkan." },
+          { key: "B", text: "Pungutan pajak deviden dari emiten pasar modal dan denda administratif pelanggar hukum ekonomi." },
+          { key: "C", text: "Pinjaman lunak jangka panjang dari Bank Dunia yang dialokasikan khusus oleh Kementerian Keuangan." },
+          { key: "D", text: "Anggaran Pendapatan dan Belanja Negara (APBN) dan/atau pungutan dari pihak yang melakukan kegiatan di sektor jasa keuangan." },
+          { key: "E", text: "Setoran modal wajib dari Bank Indonesia (BI) dan Lembaga Penjamin Simpanan (LPS) setiap awal tahun fiskal." }
+        ],
+        correct: "D",
+        explanation: "Berdasarkan Undang-Undang tentang Otoritas Jasa Keuangan, anggaran OJK bersumber dari APBN dan pungutan dari pihak-pihak yang diawasi (industri perbankan, asuransi, pasar modal, dsb.). Pungutan ini diatur agar OJK bisa membiayai pengawasan secara mandiri."
+      },
+      {
+        id: 10,
+        category: "OJK vs BI",
+        stimulus: "Pasca krisis finansial global, pemerintah menyadari perlunya memisahkan tugas pengawasan perbankan dan stabilitas moneter agar penanganan sengketa konsumen, kredit macet, dan penipuan asuransi lebih terfokus.",
+        question: "Pernyataan yang paling tepat untuk membedakan fungsi Otoritas Jasa Keuangan (OJK) dibandingkan dengan Bank Indonesia (BI) adalah...",
+        options: [
+          { key: "A", text: "OJK berfungsi mencetak uang kartal, sedangkan BI berfungsi mengawasi aktivitas suku bunga kredit perbankan komersial." },
+          { key: "B", text: "OJK berfungsi mengatur dan mengawasi sektor jasa keuangan secara mikro (mikroprudensial), sedangkan BI fokus pada stabilitas moneter dan makroprudensial." },
+          { key: "C", text: "OJK berwenang menjamin simpanan nasabah ketika bank dilikuidasi, sedangkan BI berfungsi menghimpun dana masyarakat secara langsung." },
+          { key: "D", text: "OJK mengatur perdagangan ekspor-impor valuta asing, sedangkan BI mengatur pasar modal dan instrumen reksa dana." },
+          { key: "E", text: "OJK bertugas memberikan sanksi pembekuan ekonomi makro, sedangkan BI memberikan izin berdirinya lembaga pembiayaan non-bank." }
+        ],
+        correct: "B",
+        explanation: "Fungsi utama OJK adalah menyelenggarakan sistem pengaturan dan pengawasan terintegrasi sektor jasa keuangan (bank, pasar modal, IKNB) dari sisi mikroprudensial dan pelindungan konsumen. Sementara BI mengontrol inflasi, menjaga nilai tukar rupiah (moneter), stabilitas makroprudensial, dan sistem pembayaran."
+      },
+      {
+        id: 11,
+        category: "Perbankan",
+        stimulus: "Bank umum menjalankan dua jenis aktivitas utama, yaitu kredit pasif (menghimpun dana) dan kredit aktif (menyalurkan dana).",
+        question: "Di antara opsi berikut, manakah yang merupakan bentuk kredit aktif yang dilakukan oleh perbankan konvensional?",
+        options: [
+          { key: "A", text: "Menerbitkan Sertifikat Deposito berjangka 1 tahun dengan bunga 6%." },
+          { key: "B", text: "Menyediakan rekening Tabungan Haji dengan fasilitas bebas biaya administrasi." },
+          { key: "C", text: "Menerima titipan dana dari instansi pemerintah melalui rekening giro." },
+          { key: "D", text: "Menyalurkan Pembiayaan Kredit Usaha Rakyat (KUR) bagi pengusaha mikro." },
+          { key: "E", text: "Menampung dana kiriman (transfer) dari Tenaga Kerja Indonesia di luar negeri." }
+        ],
+        correct: "D",
+        explanation: "Kredit aktif berarti bank *mengeluarkan/menyalurkan* dana kepada masyarakat untuk dikelola atau sebagai bentuk pinjaman. Contohnya adalah pemberian fasilitas kredit (Kredit Usaha Rakyat/KUR, KPR, KKB). Opsi A, B, C, dan E adalah contoh kredit pasif di mana bank *menerima/menghimpun* dana dari nasabah."
+      },
+      {
+        id: 12,
+        category: "Perbankan Syariah",
+        stimulus: "Seorang dokter ingin membuka klinik pribadi namun kekurangan modal untuk membeli peralatan medis berteknologi tinggi seharga Rp 500 juta. Ia mendatangi bank syariah dan menyepakati akad pembiayaan di mana bank membeli alat tersebut dan menyewakannya kepada dokter. Di akhir masa sewa, alat medis tersebut akan dialihkan kepemilikannya menjadi milik sang dokter.",
+        question: "Akad pembiayaan perbankan syariah yang diterapkan dalam kasus ini disebut...",
+        options: [
+          { key: "A", text: "Murabahah" },
+          { key: "B", text: "Mudharabah" },
+          { key: "C", text: "Ijarah wa Iqtina (IMBT)" },
+          { key: "D", text: "Musyarakah" },
+          { key: "E", text: "Wakalah" }
+        ],
+        correct: "C",
+        explanation: "Ijarah wa Iqtina atau Ijarah Muntahiya Bittamlik (IMBT) adalah akad sewa menyewa barang yang diakhiri dengan pemindahan kepemilikan barang dari pihak yang menyewakan (bank) kepada penyewa (nasabah). Murabahah adalah jual beli dengan margin keuntungan. Mudharabah adalah bagi hasil."
+      },
+      {
+        id: 13,
+        category: "Pembayaran Digital",
+        stimulus: "Masyarakat urban masa kini mulai beralih menggunakan dompet digital (e-wallet) dan QRIS untuk setiap transaksi hariannya, mulai dari membeli kopi, membayar parkir, hingga memesan transportasi online.",
+        question: "Dari sudut pandang efisiensi ekonomi makro dan kenyamanan konsumen, kelebihan utama sistem pembayaran digital tersebut dibandingkan uang kartal adalah...",
+        options: [
+          { key: "A", text: "Nilai uang dalam server tidak akan pernah tergerus oleh laju inflasi tahunan." },
+          { key: "B", text: "Sangat aplikatif untuk transaksi massal bernilai kecil (mikro) secara cepat tanpa kendala kembalian receh." },
+          { key: "C", text: "Pemilik e-wallet terbebas sepenuhnya dari segala bentuk biaya pajak pertambahan nilai (PPN)." },
+          { key: "D", text: "Pengguna memperoleh jaminan mutlak ganti rugi 100% dari Bank Sentral jika gawainya hilang." },
+          { key: "E", text: "Data transaksi disembunyikan sepenuhnya dari otoritas perbankan untuk menghindari pemeriksaan OJK." }
+        ],
+        correct: "B",
+        explanation: "Sistem digital/e-money sangat efisien (applicable) untuk transaksi massal dengan frekuensi tinggi dan nominal kecil, memecahkan masalah inefisiensi pencetakan uang logam dan kesulitan pengembalian receh. Inflasi (opsi A) tetap berdampak pada nilai riil uang dimanapun disimpannya."
+      },
+      {
+        id: 14,
+        category: "Alat Pembayaran",
+        stimulus: "Tn. Budi memiliki dua instrumen pembayaran berbentuk kartu plastik di dompetnya: Kartu Debit dan Kartu Kredit. Ia kerap kali lebih memilih menggesek kartu kredit karena iming-iming poin hadiah dan cashback.",
+        question: "Kelemahan utama penggunaan kartu kredit dibandingkan kartu debit jika dilihat dari risiko manajemen keuangan pribadi adalah...",
+        options: [
+          { key: "A", text: "Transaksi kartu kredit memotong saldo simpanan secara langsung, berisiko menguras tabungan tanpa disadari." },
+          { key: "B", text: "Kartu kredit menetapkan batas maksimal transfer harian yang sangat rendah dibanding kartu debit." },
+          { key: "C", text: "Kartu kredit menciptakan kewajiban utang berbunga tinggi jika tagihan tidak dilunasi penuh pada saat jatuh tempo." },
+          { key: "D", text: "Kartu kredit hanya berlaku di pasar domestik, sedangkan kartu debit terhubung dengan bursa efek internasional." },
+          { key: "E", text: "Proses pencairan dana kartu kredit di loket ATM memakan waktu 3 hari kerja akibat proses verifikasi." }
+        ],
+        correct: "C",
+        explanation: "Kartu kredit berbasis pinjaman/utang (buy now pay later). Jika pengguna tidak disiplin melunasi tagihannya saat jatuh tempo, ia akan terkena biaya keterlambatan dan denda bunga pinjaman yang tinggi secara kumulatif. Sebaliknya, kartu debit memotong saldo yang memang sudah dimiliki (Opsi A salah terbalik)."
+      },
+      {
+        id: 15,
+        category: "LPS",
+        stimulus: "Akibat kredit macet yang luar biasa parah, Bank Z dinyatakan gagal dan izin usahanya dicabut oleh Otoritas Jasa Keuangan (OJK). Ribuan nasabah Bank Z mengalami kepanikan massal (bank rush).",
+        question: "Dalam situasi tersebut, peran krusial dari Lembaga Penjamin Simpanan (LPS) adalah...",
+        options: [
+          { key: "A", text: "Memberikan talangan likuiditas darurat kepada pemilik Bank Z agar bank dapat beroperasi kembali secara normal." },
+          { key: "B", text: "Membekukan seluruh aset direksi bank dan mempidanakan manajemen secara sepihak ke pengadilan tindak pidana korupsi." },
+          { key: "C", text: "Menjamin pembayaran dana simpanan nasabah Bank Z sesuai batas nilai penjaminan dan syarat yang berlaku secara hukum." },
+          { key: "D", text: "Mencetak uang kartal baru untuk disuntikkan ke brankas Bank Z sebagai kompensasi atas dana nasabah yang menguap." },
+          { key: "E", text: "Membeli mayoritas saham Bank Z untuk diubah statusnya menjadi Badan Usaha Milik Negara (BUMN) baru." }
+        ],
+        correct: "C",
+        explanation: "Tugas utama Lembaga Penjamin Simpanan (LPS) adalah menjamin simpanan nasabah bank yang dicabut izin usahanya (likuidasi) dan turut memelihara stabilitas sistem perbankan. LPS akan membayar klaim penjaminan nasabah yang memenuhi syarat, sehingga mencegah kepanikan."
+      },
+      {
+        id: 16,
+        category: "LPS",
+        stimulus: "Pak Toni memiliki simpanan deposito senilai Rp 2,5 Miliar di sebuah BPR dengan tingkat suku bunga 8% per tahun. Namun, LPS menetapkan tingkat bunga penjaminan untuk BPR saat itu sebesar 6% per tahun. Tiba-tiba, BPR tersebut ditutup oleh OJK.",
+        question: "Mengacu pada syarat penjaminan simpanan (3T) dan batas maksimal LPS, apakah simpanan Pak Toni dijamin oleh LPS?",
+        options: [
+          { key: "A", text: "Dijamin seluruhnya sebesar Rp 2,5 Miliar karena Pak Toni tercatat sebagai nasabah VIP beritikad baik." },
+          { key: "B", text: "Dijamin hingga batas maksimal Rp 2 Miliar, sisanya Rp 500 Juta tidak dijamin." },
+          { key: "C", text: "Tidak dijamin sama sekali, karena tingkat suku bunga yang diterima Pak Toni melebihi suku bunga penjaminan LPS." },
+          { key: "D", text: "Dijamin sepenuhnya setelah dikurangi persentase inflasi tahunan, selama Pak Toni tidak terlibat kredit macet." },
+          { key: "E", text: "Tidak dijamin karena LPS hanya menjamin simpanan nasabah di bank umum konvensional, bukan nasabah BPR." }
+        ],
+        correct: "C",
+        explanation: "Syarat penjaminan LPS (3T) adalah: (1) Tercatat dalam pembukuan bank, (2) Tingkat bunga simpanan tidak melebihi tingkat bunga penjaminan LPS, (3) Tidak melakukan tindakan merugikan bank. Karena bunga deposito Pak Toni (8%) melebihi LPS rate (6%), maka SELURUH simpanannya tidak memenuhi syarat penjaminan."
+      },
+      {
+        id: 17,
+        category: "LPS Makroekonomi",
+        stimulus: "Dalam situasi gejolak ekonomi global, pemerintah lewat regulasi memutuskan untuk secara drastis menaikkan batas maksimal penjaminan simpanan oleh LPS dari Rp 2 Miliar menjadi Rp 5 Miliar per nasabah per bank.",
+        question: "Dampak paling logis secara makroekonomi apabila LPS mengambil kebijakan pelebaran jaring pengaman tersebut adalah...",
+        options: [
+          { key: "A", text: "Harga barang kebutuhan pokok akan langsung mengalami deflasi tajam akibat uang tersedot ke bank sentral." },
+          { key: "B", text: "Kepercayaan nasabah menengah ke atas untuk tetap menyimpan dananya di bank domestik meningkat, mencegah pelarian modal (capital flight)." },
+          { key: "C", text: "Suku bunga kredit perbankan akan turun drastis hingga mencapai nol persen karena likuiditas terlampau penuh." },
+          { key: "D", text: "Indeks Harga Saham Gabungan (IHSG) akan ambruk akibat investor perbankan menarik dananya." },
+          { key: "E", text: "Bank Indonesia terpaksa melakukan pencetakan uang tunai secara tidak terkendali untuk mengimbangi likuiditas LPS." }
+        ],
+        correct: "B",
+        explanation: "Menaikkan batas penjaminan adalah langkah safety net untuk menjaga tingkat kepercayaan publik (public trust) pada industri perbankan saat krisis. Hal ini mencegah kepanikan penarikan dana massal (bank rush) dan mencegah pemodal kakap melarikan uangnya ke luar negeri (capital flight)."
+      },
+      {
+        id: 18,
+        category: "Pasar Modal",
+        stimulus: "PT Nusantara Karya adalah perusahaan rintisan di sektor energi terbarukan yang sedang merencanakan ekspansi pembangunan reaktor panel surya berskala besar, namun perusahaan tidak ingin terbebani utang beserta agunan aset tetap ke bank konvensional.",
+        question: "Manfaat paling rasional bagi PT Nusantara Karya (sebagai Emiten) apabila memilih untuk mencari pendanaan (Go Public) di Pasar Modal adalah...",
+        options: [
+          { key: "A", text: "Mendapatkan permodalan besar tanpa harus menyita kekayaan atau menjaminkan agunan aset fisik perusahaannya." },
+          { key: "B", text: "Mengubah status kepemilikan modal asing menjadi sepenuhnya milik Badan Usaha Milik Negara." },
+          { key: "C", text: "Perusahaan dibebaskan secara absolut dari segala pungutan pajak penghasilan dari otoritas fiskal." },
+          { key: "D", text: "Emiten dapat mendikte dan mengunci harga penutupan saham harian secara mandiri untuk menghindari kerugian." },
+          { key: "E", text: "Terbebas dari kewajiban membagi keuntungan (dividen) kepada siapapun, berapapun besarnya laba bersih di akhir tahun." }
+        ],
+        correct: "A",
+        explanation: "Manfaat utama pasar modal bagi Emiten adalah mendapatkan long-term capital (dana besar jangka panjang) tanpa harus menjaminkan kekayaan (tanpa agunan fisik) seperti halnya meminjam ke perbankan, fleksibilitas pendanaan, serta tidak terikat bunga tetap utang bank."
+      },
+      {
+        id: 19,
+        category: "Pelaku Pasar Modal",
+        stimulus: "Tn. Anwar adalah seorang investor pemula yang kebingungan mengelola uang pensiunnya senilai Rp 500 juta di bursa saham, sehingga ia membayar jasa pihak institusi ahli untuk memilih dan mengalokasikan dananya ke dalam berbagai instrumen (portofolio) reksa dana agar meminimalisir risiko.",
+        question: "Pihak institusi ahli di pasar modal yang direkrut oleh Tn. Anwar berdasarkan skenario tersebut berperan sebagai...",
+        options: [
+          { key: "A", text: "Penjamin Emisi Efek (Underwriter)" },
+          { key: "B", text: "Manajer Investasi" },
+          { key: "C", text: "Perantara Pedagang Efek (Broker)" },
+          { key: "D", text: "Biro Administrasi Efek (BAE)" },
+          { key: "E", text: "Kustodian" }
+        ],
+        correct: "B",
+        explanation: "Pihak yang kegiatan usahanya mengelola portofolio efek (kumpulan saham/obligasi/pasar uang) untuk para nasabah atau mengelola portofolio investasi kolektif (seperti Reksa Dana) disebut Manajer Investasi."
+      },
+      {
+        id: 20,
+        category: "Literasi Data",
+        stimulus: "Perhatikan tabel pertumbuhan Single Investor Identification (SID) atau jumlah investor ritel di Bursa Efek Indonesia berikut!\n\n| Tahun | Jumlah SID Pasar Modal |\n|-------|--------------------------|\n| 2015  | 434.000 investor         |\n| 2016  | 894.000 investor         |\n| 2017  | 1.122.000 investor       |",
+        question: "Berdasarkan data di atas, analisis simpulan yang paling akurat terkait kondisi pasar modal sebelum tahun 2016 adalah...",
+        options: [
+          { key: "A", text: "Kesadaran dan inklusi keuangan masyarakat mengenai investasi saham sangat masif sebelum memasuki tahun 2016." },
+          { key: "B", text: "Partisipasi masyarakat Indonesia sebagai investor pasar modal masih rendah, kurang dari setengah juta penduduk." },
+          { key: "C", text: "Tingkat ketakutan (risk averse) masyarakat menurun tajam sehingga modal ditarik sebelum 2016." },
+          { key: "D", text: "Otoritas Jasa Keuangan memberlakukan biaya pembuatan SID yang sangat mahal di tahun 2015." },
+          { key: "E", text: "Perekonomian negara dalam fase resesi mendalam karena gagalnya edukasi di pasar modal." }
+        ],
+        correct: "B",
+        explanation: "Angka SID pada tahun 2015 hanya berkisar 434.000. Untuk negara dengan ratusan juta penduduk, angka setengah juta ini secara absolut mengindikasikan tingkat penetrasi/partisipasi ritel domestik yang sangat rendah sebelum lonjakan luar biasa yang dimulai pada tahun 2016."
+      },
+      {
+        id: 21,
+        category: "Literasi Data",
+        stimulus: "Perhatikan data demografi umur investor ritel pasar modal Indonesia pada penutupan tahun 2020 berikut!\n\n| Kelompok Umur  | Persentase |\n|----------------|------------|\n| 18 - 25 Tahun  | 44,9 %     |\n| 26 - 30 Tahun  | 25,1 %     |\n| 31 - 40 Tahun  | 18,5 %     |\n| > 41 Tahun     | 11,5 %     |",
+        question: "Kesimpulan yang paling representatif dari data demografi investor di atas adalah...",
+        options: [
+          { key: "A", text: "Dominasi generasi baby boomers (>41 tahun) masih mendikte pergerakan harian pasar saham domestik." },
+          { key: "B", text: "Kaum milenial awal (31-40 tahun) adalah tulang punggung likuiditas permodalan nasional karena nominalnya paling besar." },
+          { key: "C", text: "Mayoritas investor ritel yang mendominasi jumlah kepesertaan pasar modal Indonesia berasal dari kelompok generasi muda (Gen Z)." },
+          { key: "D", text: "Kurangnya edukasi keuangan membuat pemuda di bawah usia 30 tahun menjauhi instrumen investasi risiko tinggi." },
+          { key: "E", text: "OJK membatasi pendaftaran investor baru secara eksklusif bagi kalangan pelajar usia sekolah menengah." }
+        ],
+        correct: "C",
+        explanation: "Jika menjumlahkan kelompok 18-25 dan 26-30 tahun, persentasenya mencapai 70%. Ini merupakan bukti empiris bahwa demografi kepesertaan/jumlah SID didominasi secara mayoritas absolut oleh generasi muda atau Gen Z/milenial akhir."
+      },
+      {
+        id: 22,
+        category: "Investasi",
+        stimulus: "Banyak masyarakat di daerah tertipu penawaran \"Investasi Pohon Jabon\" dengan janji pengembalian pasti (fix return) 30% per bulan tanpa risiko. Setelah dana terkumpul miliaran rupiah, kantor perusahaan tersebut tutup secara misterius.",
+        question: "Langkah antisipasi dan preventif paling tepat bagi investor pemula sesuai arahan OJK sebelum menaruh modal pada sebuah tawaran investasi adalah...",
+        options: [
+          { key: "A", text: "Mempercayai rekomendasi pemuka agama setempat yang telah lebih dahulu ikut dalam investasi tersebut." },
+          { key: "B", text: "Menyetorkan modal dalam jumlah kecil terlebih dahulu untuk menguji keabsahan pencairan laba di bulan pertama." },
+          { key: "C", text: "Menghindari segala bentuk instrumen perbankan dan beralih mengubur emas murni di dalam pekarangan rumah." },
+          { key: "D", text: "Menerapkan prinsip 2L (Cek Legalitas perizinan lembaganya di OJK, dan Logis tidaknya tingkat imbal hasil yang ditawarkan)." },
+          { key: "E", text: "Segera meminjam dana dari rentenir (leverage) agar keuntungan 30% yang didapat bisa maksimal secara eksponensial." }
+        ],
+        correct: "D",
+        explanation: "Tips krusial dari OJK dan Satgas Waspada Investasi (SWI) adalah selalu mengecek Legal & Logis (2L). Legal berarti lembaga berizin resmi. Logis berarti return atau imbal hasil yang dijanjikan wajar secara hitungan ekonomi (30% sebulan tanpa risiko adalah sangat irasional dan indikasi skema ponzi)."
+      },
+      {
+        id: 23,
+        category: "Pasar Modal",
+        stimulus: "Andi adalah mahasiswa kedokteran yang sangat sibuk namun memiliki uang saku lebih untuk ditabung. Ia tidak memahami cara menganalisis laporan keuangan emiten dan tidak memiliki waktu mengawasi pergerakan candlestick layar bursa setiap saat.",
+        question: "Karakteristik instrumen \"Reksa Dana\" yang menjadikannya produk paling relevan dan cocok untuk skenario investor pemula seperti Andi adalah...",
+        options: [
+          { key: "A", text: "Mampu memberikan hak istimewa kepada Andi untuk ikut Rapat Umum Pemegang Saham (RUPS) korporasi BUMN secara langsung." },
+          { key: "B", text: "Pengelolaan portofolio modalnya dikerjakan sepenuhnya secara profesional oleh Manajer Investasi dengan diversifikasi instrumen yang terstruktur." },
+          { key: "C", text: "Memberikan jaminan tingkat bunga tetap bulanan yang nilainya setara dengan deposito bank sentral tanpa bisa mengalami kerugian." },
+          { key: "D", text: "Berbentuk sertifikat tanah yang dapat diagunkan Andi kapanpun ketika ia butuh dana pinjaman pendidikan." },
+          { key: "E", text: "Menuntut Andi untuk melakukan transaksi jual beli saham harian (day trading) secara otodidak menggunakan kecerdasan buatan." }
+        ],
+        correct: "B",
+        explanation: "Reksa dana adalah wadah penghimpunan dana pemodal yang investasinya diserahkan ke ahli (Manajer Investasi). Hal ini mengatasi kelemahan Andi (kurang waktu, kurang keahlian teknis). Reksa Dana sangat direkomendasikan bagi pemula karena risikonya terdiversifikasi (disebar ke berbagai efek) dan efisien."
+      },
+      {
+        id: 24,
+        category: "Profesi Pasar Modal",
+        stimulus: "Dalam mekanisme bursa efek sekunder, seorang pemodal ritel di rumahnya tidak bisa serta merta datang ke gedung BEI dan berteriak memesan saham perusahaan ABCD secara langsung kepada sekuritas lawan. Ia harus membuat akun khusus terlebih dahulu.",
+        question: "Entitas/profesi yang berperan menjembatani sistem (mengantar instruksi beli/jual pemodal ke sistem Jakarta Automated Trading System) dan memberikan fasilitas pembukaan Rekening Dana Nasabah adalah...",
+        options: [
+          { key: "A", text: "Penasihat Investasi (Investment Advisor)" },
+          { key: "B", text: "Bank Kustodian" },
+          { key: "C", text: "Pialang Saham atau Perantara Pedagang Efek (Broker)" },
+          { key: "D", text: "Biro Administrasi Efek" },
+          { key: "E", text: "Perusahaan Pemeringkat Efek (Rating Agency)" }
+        ],
+        correct: "C",
+        explanation: "Pemodal ritel harus melewati Broker/Pialang (Perantara Pedagang Efek) yang tergabung sebagai Anggota Bursa (AB). Broker-lah yang mengeksekusi order beli dan jual nasabah ke dalam mesin matching bursa, sekaligus menyediakan aplikasi (Online Trading System) bagi nasabah."
+      },
+      {
+        id: 25,
+        category: "IKNB - Asuransi",
+        stimulus: "Sebuah pabrik tekstil rutin membayarkan dana dalam jumlah tertentu setiap bulan kepada sebuah perusahaan IKNB. Jika kelak terjadi insiden kebakaran besar, IKNB tersebut akan turun tangan mengganti seluruh kerugian material pabrik senilai miliaran rupiah.",
+        question: "Fungsi fundamental asuransi yang tergambar kuat dalam praktik perlindungan pabrik tekstil tersebut adalah...",
+        options: [
+          { key: "A", text: "Risk Retention (Penahanan risiko secara mandiri)." },
+          { key: "B", text: "Risk Transfer (Pengalihan risiko keuangan dari tertanggung kepada penanggung)." },
+          { key: "C", text: "Wealth Distribution (Pemerataan kesejahteraan aset)." },
+          { key: "D", text: "Profit Maximization (Penciptaan celah spekulasi meraup laba dari kemalangan)." },
+          { key: "E", text: "Financial Intermediary (Penghimpun dana murah untuk kredit UMKM)." }
+        ],
+        correct: "B",
+        explanation: "Fungsi utama dari asuransi adalah Transfer Risiko (Risk Transfer). Perusahaan/Individu (tertanggung) mengalihkan risiko kerugian finansial yang tak terduga kepada perusahaan asuransi (penanggung) dengan kompensasi membayar premi secara rutin."
+      },
+      {
+        id: 26,
+        category: "Klaim Asuransi",
+        stimulus: "Pak Eko mengikuti asuransi kesehatan swasta dengan premi bulanan Rp 500.000,00 dan polis mulai aktif tanggal 1 Januari. Polis tersebut memuat klausa \"Masa Tunggu (Waiting Period)\" selama 30 hari untuk segala jenis penyakit non-kecelakaan. Pada tanggal 15 Januari, Pak Eko mendadak menderita Demam Berdarah dan dirawat inap dengan total tagihan rumah sakit Rp 10 Juta.",
+        question: "Keputusan klaim yang paling rasional berdasarkan regulasi standar asuransi adalah...",
+        options: [
+          { key: "A", text: "Klaim cair 100% karena Pak Eko telah resmi menekan kontrak asuransi sebelum hari jatuh sakit." },
+          { key: "B", text: "Klaim cair 50% karena ini adalah bulan pertama Pak Eko membayar uang premi administrasi." },
+          { key: "C", text: "Klaim asuransi ditolak, dan Pak Eko harus membayar penuh Rp 10 Juta dari uang pribadinya, karena penyakit terjadi dalam Masa Tunggu 30 hari." },
+          { key: "D", text: "Perusahaan asuransi menanggung biaya dokter saja, namun menolak klaim kamar rumah sakit." },
+          { key: "E", text: "Klaim asuransi ditunda pencairannya tahun depan agar bunga tabungan preminya menutupi utang tersebut." }
+        ],
+        correct: "C",
+        explanation: "Waiting Period (Masa Tunggu) adalah periode waktu tertentu sesudah polis aktif dimana asuransi belum menanggung risiko penyakit. Karena penyakit dialami pada hari ke-15 (masih masuk dalam jendela 30 hari masa tunggu), klaim Pak Eko sah secara kontrak untuk DITOLAK."
+      },
+      {
+        id: 27,
+        category: "Prinsip Asuransi",
+        stimulus: "Tuan X memiliki riwayat penyakit jantung koroner kritis. Saat mengisi formulir permohonan asuransi jiwa senilai Rp 1 Miliar, ia dengan sengaja menutupi rekam jejak kesehatannya dan mencentang opsi \"Sehat Sepenuhnya\". Enam bulan kemudian ia meninggal akibat serangan jantung, dan pihak asuransi membatalkan pembayaran uang pertanggungan.",
+        question: "Prinsip dasar perasuransian yang dilanggar keras oleh Tuan X sehingga membatalkan keabsahan kontrak adalah prinsip...",
+        options: [
+          { key: "A", text: "Subrogation (Subrogasi)" },
+          { key: "B", text: "Indemnity (Ganti Rugi Setara)" },
+          { key: "C", text: "Insurable Interest (Kepentingan yang dipertanggungkan)" },
+          { key: "D", text: "Utmost Good Faith (Itikad Sangat Baik)" },
+          { key: "E", text: "Proximate Cause (Penyebab Utama)" }
+        ],
+        correct: "D",
+        explanation: "Prinsip Utmost Good Faith (Itikad Sangat Baik) menuntut calon nasabah maupun penanggung untuk saling jujur, mengungkapkan fakta-fakta material secara transparan. Jika terbukti menyembunyikan riwayat penyakit fatal, asuransi berhak menolak klaim karena cacat itikad baik."
+      },
+      {
+        id: 28,
+        category: "Dana Pensiun",
+        stimulus: "Perhatikan data historis Kepesertaan Dana Pensiun di bawah ini:\n\n| Tahun | Peserta Dana Pensiun Pemberi Kerja (DPPK) | Peserta Dana Pensiun Lembaga Keuangan (DPLK) |\n|-------|-------------------------------------------|----------------------------------------------|\n| 2020  | 1.450.000 peserta                         | 3.100.000 peserta                            |\n| 2021  | 1.300.000 peserta                         | 2.950.000 peserta                            |\n| 2022  | 1.500.000 peserta                         | 3.400.000 peserta                            |",
+        question: "Dari sajian data tersebut, manakah afirmasi tren kepesertaan yang paling tepat yang terjadi pada industri Dana Pensiun Nasional?",
+        options: [
+          { key: "A", text: "Peserta DPLK selalu berjumlah lebih sedikit dibandingkan dengan DPPK di setiap periodenya." },
+          { key: "B", text: "Jumlah akumulasi peserta dana pensiun (gabungan DPPK dan DPLK) mengalami titik terendahnya pada tahun 2021 dibanding tahun-tahun lain di dalam tabel." },
+          { key: "C", text: "Peserta DPPK dan DPLK senantiasa menunjukkan pertumbuhan konstan yang linear setiap tahunnya tanpa pernah menurun." },
+          { key: "D", text: "Pertumbuhan kepesertaan DPLK dari tahun 2021 ke 2022 berjumlah di bawah 400.000 jiwa." },
+          { key: "E", text: "Peserta DPPK mengalami anjloknya pendaftaran lebih dari 20% pada tahun 2021." }
+        ],
+        correct: "B",
+        explanation: "Mari cek total: Tahun 2020 (4,55 juta), Tahun 2021 (4,25 juta), Tahun 2022 (4,9 juta). Titik terendah terjadi secara bersamaan di tahun 2021, jadi opsi B tepat."
+      },
+      {
+        id: 29,
+        category: "Hitungan Data",
+        stimulus: "Berdasarkan tabel pada Soal 28, manajemen menugaskan Divisi Aktuaria untuk menelaah rebound pasca krisis.",
+        question: "Berapakah selisih mutlak penambahan jumlah peserta Dana Pensiun Lembaga Keuangan (DPLK) dari tahun 2021 untuk mencapai fase pemulihannya di tahun 2022?",
+        options: [
+          { key: "A", text: "150.000 peserta" },
+          { key: "B", text: "200.000 peserta" },
+          { key: "C", text: "300.000 peserta" },
+          { key: "D", text: "450.000 peserta" },
+          { key: "E", text: "550.000 peserta" }
+        ],
+        correct: "D",
+        explanation: "Peserta DPLK 2022 = 3.400.000; Peserta DPLK 2021 = 2.950.000. Selisih (pertumbuhan) = 3.400.000 - 2.950.000 = 450.000 peserta."
+      },
+      {
+        id: 30,
+        category: "Analisis Data",
+        stimulus: "Masih merujuk pada fluktuasi data di Soal No. 28, terjadi tren penurunan kepesertaan secara serentak baik di institusi DPPK maupun DPLK tepat pada tahun 2021.",
+        question: "Analisis logis yang paling relevan secara makroekonomi terkait fenomena kemunduran masif kepesertaan di tahun 2021 tersebut adalah...",
+        options: [
+          { key: "A", text: "Regulasi baru pemerintah yang melarang keras korporasi mendaftarkan pegawainya di program pensiun swasta." },
+          { key: "B", text: "Pergeseran tren masyarakat yang mendadak lebih menyukai penempatan uang tunai di bawah kasur." },
+          { key: "C", text: "Dampak hantaman resesi ekonomi pandemi global yang merasionalisasi banyak perusahaan melakukan Pemutusan Hubungan Kerja (PHK) massal, berakibat gugurnya status karyawan." },
+          { key: "D", text: "Meluasnya tingkat korupsi di seluruh tubuh manajemen Dana Pensiun yang secara sengaja menghilangkan rekam data nasabah." },
+          { key: "E", text: "Menurunnya rasio kesadaran masyarakat muda sehingga mereka menarik iuran secara sukarela untuk bermain kasino." }
+        ],
+        correct: "C",
+        explanation: "Secara rasional ekonomi, tahun 2021 identik dengan kontraksi pandemi COVID-19 gelombang besar yang memaksa efisiensi (PHK). Karena peserta DPPK (Pemberi Kerja) berkaitan erat dengan status kekaryawanan, maka PHK massal berakibat banyak karyawan terputus dari program pensiun."
+      },
+      {
+        id: 31,
+        category: "Dana Pensiun",
+        stimulus: "Dana Pensiun merupakan institusi asuransi sosial yang unik. Seorang karyawan yang gajinya dipotong tiap bulan untuk DPLK tidak dapat menarik uangnya setiap waktu layaknya tabungan deposito di bank komersial.",
+        question: "Karakteristik utama dari Dana Pensiun yang membedakannya secara fungsional dari tabungan asuransi jiwa biasa adalah...",
+        options: [
+          { key: "A", text: "Dana yang terkumpul hanya boleh diinvestasikan pada instrumen mata uang kripto luar negeri." },
+          { key: "B", text: "Manfaat pemotongan iuran bertujuan memberikan jaminan keberlangsungan penghasilan bulanan di hari tua saat peserta tak lagi produktif bekerja (pensiun)." },
+          { key: "C", text: "Pembayaran preminya ditanggung mutlak 100% oleh subsidi pajak dari negara untuk semua jenis pekerjaan." },
+          { key: "D", text: "Jika peserta meninggal dunia di usia muda, dananya akan langsung diklaim kepemilikannya oleh negara tanpa diwariskan." },
+          { key: "E", text: "Cepat lambatnya pencairan bergantung pada tinggi rendahnya fluktuasi nilai tukar rupiah terhadap dolar." }
+        ],
+        correct: "B",
+        explanation: "Tujuan esensial dari Dana Pensiun adalah menyediakan jaminan income replacement (pengganti pendapatan) secara berkala pada usia non-produktif (usia senja/pensiun). Berbeda dengan asuransi jiwa (fokus pada kompensasi kematian untuk ahli waris) atau tabungan bank (pencairan likuid harian)."
+      },
+      {
+        id: 32,
+        category: "IKNB - Pegadaian",
+        stimulus: "Ibu Tini sangat terdesak membutuhkan uang tunai Rp 3 juta untuk biaya sekolah anak esok hari. Ia tidak ingin terjebak rentenir berbunga harian tinggi, namun ia tidak punya riwayat kredit (BI Checking) untuk mengajukan pinjaman mikro ke bank.",
+        question: "Melalui deskripsi kelembagaannya, produk IKNB manakah yang berkarakteristik \"Mengatasi masalah tanpa masalah\" dengan menyita agunan berupa jaminan \"barang bergerak\" yang paling tepat didatangi Ibu Tini?",
+        options: [
+          { key: "A", text: "Leasing (Sewa Guna Usaha)" },
+          { key: "B", text: "Modal Ventura" },
+          { key: "C", text: "Perum Pegadaian" },
+          { key: "D", text: "Asuransi Kecelakaan" },
+          { key: "E", text: "Koperasi Unit Desa" }
+        ],
+        correct: "C",
+        explanation: "Pegadaian memiliki karakteristik unik yaitu memberikan kredit cepat (likuiditas seketika) dengan syarat agunan/jaminan fisik berbentuk barang bergerak (seperti laptop, emas, BPKB motor). Slogan terkenalnya adalah \"Mengatasi Masalah Tanpa Masalah\"."
+      },
+      {
+        id: 33,
+        category: "Pegadaian",
+        stimulus: "Pak Mamat mendatangi kantor pegadaian dengan membawa kalung emas batangan seberat 10 gram. Penaksir (Appraiser) menilai harga emas tersebut sesuai kurs hari ini adalah Rp 10.000.000,00. Pegadaian memiliki plafon kebijakan pencairan kredit gadai maksimal 80% dari nilai taksir, dengan beban sewa modal (bunga) 1,5% flat per 15 hari. Pak Mamat mengambil pinjaman maksimal.",
+        question: "Berapakah nilai pencairan pinjaman yang diterima Pak Mamat dan besar biaya sewa modal murni jika ia menebus emasnya pas 30 hari kemudian?",
+        options: [
+          { key: "A", text: "Pencairan Rp 10.000.000 dan sewa modal Rp 300.000" },
+          { key: "B", text: "Pencairan Rp 8.000.000 dan sewa modal Rp 120.000" },
+          { key: "C", text: "Pencairan Rp 8.000.000 dan sewa modal Rp 240.000" },
+          { key: "D", text: "Pencairan Rp 10.000.000 dan sewa modal Rp 150.000" },
+          { key: "E", text: "Pencairan Rp 12.000.000 dan sewa modal Rp 360.000" }
+        ],
+        correct: "C",
+        explanation: "1. Pinjaman Maksimal = 80% x Rp 10.000.000 = Rp 8.000.000. \n2. Sewa Modal = 1,5% per 15 hari. \n3. Ditebus dalam 30 hari (2 periode 15-harian), total rate = 2 x 1,5% = 3%. \n4. Biaya sewa = 3% x Rp 8.000.000 = Rp 240.000."
+      },
+      {
+        id: 34,
+        category: "Risiko Pegadaian",
+        stimulus: "Joko menggadaikan sepeda motornya di pegadaian konvensional untuk tempo waktu 4 bulan. Namun, karena di-PHK, pada hari jatuh tempo Joko tidak dapat menebus jaminan tersebut dan sama sekali tidak bisa memperpanjang sewa modal.",
+        question: "Konsekuensi dan risiko institusional yang secara legal akan menimpa barang jaminan milik Joko di pegadaian adalah...",
+        options: [
+          { key: "A", text: "Barang akan disita oleh negara dan Joko dilaporkan sebagai narapidana penggelapan aset ke pihak kepolisian." },
+          { key: "B", text: "Motor Joko akan dijadikan inventaris operasional resmi bagi direksi pegadaian." },
+          { key: "C", text: "Kepemilikan motor kembali pada penjual pertama (pabrikan motor asal)." },
+          { key: "D", text: "Motor tersebut akan dieksekusi melalui proses Lelang Terbuka oleh pegadaian untuk melunasi pokok utang dan sewa modal yang tertunggak." },
+          { key: "E", text: "Pegadaian akan memberikan masa pembebasan utang secara otomatis sebagai bentuk santunan sosial kepada Joko." }
+        ],
+        correct: "D",
+        explanation: "Dalam pegadaian, jika nasabah mengalami gagal bayar (wanprestasi) dan tidak sanggup memperpanjang batas waktu, solusi penyelesaiannya adalah barang jaminan akan dilelang. Hasil lelang dipakai untuk melunasi pokok + bunga + biaya denda."
+      },
+      {
+        id: 35,
+        category: "Anjak Piutang",
+        stimulus: "PT Sandang Makmur memproduksi 10.000 seragam kerja dan menjualnya kepada korporasi tambang dengan termin pembayaran (term of payment) cicilan selama 6 bulan senilai Rp 2 Miliar. Namun, PT Sandang Makmur mendadak butuh uang tunai saat ini juga untuk membayar gaji buruh pabrik yang menunggak, tanpa perlu menjaminkan pabriknya.",
+        question: "Perusahaan pembiayaan dari industri IKNB mana yang tugas utamanya secara spesifik \"membeli\" atau \"mengambil alih\" faktur piutang dagang jangka pendek milik PT Sandang Makmur tersebut dengan kompensasi diskonto?",
+        options: [
+          { key: "A", text: "Venture Capital (Modal Ventura)" },
+          { key: "B", text: "Leasing (Sewa Guna Usaha)" },
+          { key: "C", text: "Factoring (Anjak Piutang)" },
+          { key: "D", text: "Asuransi Kredit Perdagangan" },
+          { key: "E", text: "Reksa Dana Pasar Uang" }
+        ],
+        correct: "C",
+        explanation: "Perusahaan Anjak Piutang (Factoring Company) melakukan kegiatan pembiayaan dalam bentuk pembelian, pengalihan, dan pengurusan piutang atau tagihan jangka pendek suatu perusahaan (supplier/klien) akibat transaksi perdagangan."
+      },
+      {
+        id: 36,
+        category: "Lembaga Keuangan Mikro",
+        stimulus: "Sebuah kelompok ibu-ibu pedagang sayur di pasar kecamatan sangat terhambat dalam memperbesar modal karena perputaran keuntungannya tipis dan mereka tidak mengerti cara membuka rekening bank komersial. Untuk memerdekakan mereka dari lintah darat, berdirilah sebuah lembaga lokal desa yang khusus mendampingi usaha mikro dan mengelola simpanan receh mereka.",
+        question: "Deskripsi tersebut sangat mewakili peranan dan niche segmentasi dari IKNB yang bernama...",
+        options: [
+          { key: "A", text: "Kustodian Sentral Efek" },
+          { key: "B", text: "Lembaga Keuangan Mikro (LKM)" },
+          { key: "C", text: "Kliring Penjaminan Efek Indonesia" },
+          { key: "D", text: "Bursa Berjangka Komoditi" },
+          { key: "E", text: "Bank Perkreditan Rakyat Syariah Skala Nasional" }
+        ],
+        correct: "B",
+        explanation: "Lembaga Keuangan Mikro (LKM) secara khusus didirikan untuk memberikan jasa pengembangan usaha dan pembiayaan berskala sangat kecil (mikro) kepada warga prasejahtera atau anggota masyarakat lokal, serta menghimpun simpanan untuk mengurangi ketergantungan pada rentenir. LKM merangkul kalangan unbanked."
+      },
+      {
+        id: 37,
+        category: "Fintech",
+        stimulus: "Melalui platform online Kitabisa.com, seorang inisiator menyebarkan informasi kebutuhan operasi jantung seorang balita, dan berhasil menggalang sumbangan seratus ribu rupiah dari puluhan ribu donor acak di seluruh Indonesia.",
+        question: "Skenario tersebut merupakan implementasi model financial technology (Fintech) yang berfokus pada fungsi...",
+        options: [
+          { key: "A", text: "Micro Financing Payment Gateway" },
+          { key: "B", text: "Peer to Peer (P2P) Lending" },
+          { key: "C", text: "Crowdfunding (Urun Dana) Berbasis Sosial" },
+          { key: "D", text: "Digital Remittance" },
+          { key: "E", text: "Robo-Advisor Portofolio" }
+        ],
+        correct: "C",
+        explanation: "Pengumpulan dana dalam nominal kecil yang dihimpun dari sejumlah besar orang (massa/ crowd) secara online untuk satu proyek spesifik (sosial, bisnis, karya seni) disebut Crowdfunding (Urun Dana). Kalau berorientasi amal, dinamakan Donation-based Crowdfunding."
+      },
+      {
+        id: 38,
+        category: "Modal Ventura",
+        stimulus: "Perusahaan rintisan (startup) \"OjekOnlineKu\" tidak lagi bisa meminjam dana dari bank biasa karena risiko usahanya dicap terlalu eksperimental. Datanglah sebuah perusahaan pembiayaan dari Singapura yang berani menyuntikkan modal jutaan dolar secara langsung menjadi pemegang saham di startup tersebut, sembari mendelegasikan satu ahli strategi untuk duduk di kursi direksi OjekOnlineKu.",
+        question: "Jenis industri pembiayaan (financial institution) yang mengambil risiko sangat tinggi sekaligus menanamkan saham dan skill manajemen langsung pada startup tersebut disebut...",
+        options: [
+          { key: "A", text: "Perusahaan Modal Ventura (Venture Capital)" },
+          { key: "B", text: "Reksa Dana Pendapatan Tetap" },
+          { key: "C", text: "Asuransi Kerugian Properti" },
+          { key: "D", text: "Lembaga Pemeringkat Efek" },
+          { key: "E", text: "Sewa Guna Usaha Pembiayaan (Financial Lease)" }
+        ],
+        correct: "A",
+        explanation: "Modal Ventura (Venture Capital) adalah penyertaan modal jangka panjang secara langsung pada perusahaan pasangan usaha (biasanya startup berpotensi untung tinggi namun berisiko). Karakteristik uniknya adalah active involvement, di mana investor ikut turun campur tangan memperbaiki kualitas tata kelola manajemen perusahaan pasangan."
+      },
+      {
+        id: 39,
+        category: "Manfaat Fintech",
+        stimulus: "Kehadiran inovasi Financial Technology (Fintech) seperti paylater, agregator investasi, dompet digital, hingga agregator pinjaman dalam 5 tahun terakhir berhasil mendisrupsi dominasi instrumen konvensional yang kaku.",
+        question: "Manfaat paling strategis dari perkembangan masif agregator Fintech tersebut terhadap profil sosial perekonomian masyarakat Indonesia adalah...",
+        options: [
+          { key: "A", text: "Menggeser kewenangan pencetakan mata uang negara dari tangan Bank Indonesia kepada korporasi teknologi asing." },
+          { key: "B", text: "Menurunkan nilai Indeks Harga Konsumen (IHK) barang mewah hingga titik deflasi maksimal." },
+          { key: "C", text: "Menghapuskan secara radikal peran petugas penagihan kredit macet (debt collector) secara nasional." },
+          { key: "D", text: "Mendongkrak tingkat Inklusi Keuangan Nasional, menjangkau populasi area rural dan lapisan unbanked yang kekurangan kantor fisik bank." },
+          { key: "E", text: "Mewajibkan masyarakat berpendapatan bawah untuk pindah bermigrasi sepenuhnya ke bursa saham asing." }
+        ],
+        correct: "D",
+        explanation: "Manfaat vital fintech adalah memperluas akses layanan keuangan (Inklusi Keuangan). Menggunakan telepon pintar dan internet, masyarakat di wilayah terpencil tanpa kantor cabang perbankan (unbanked/underbanked population) dapat menabung, mentransfer uang, mengajukan kredit, atau berinvestasi secara setara."
+      },
+      {
+        id: 40,
+        category: "P2P Lending",
+        stimulus: "Pak RT adalah seorang perajin sepatu kulit pesanan lokal. Usahanya sangat laris karena ia gesit beriklan di e-commerce, dan perputaran arus kas digitalnya sangat bagus. Sayangnya ia butuh suntikan dana segar senilai Rp 15 juta untuk merekrut karyawan baru, namun ditolak bank konvensional akibat sama sekali tidak punya tanah/kendaraan BPKB untuk jaminan (agunan).",
+        question: "Inovasi Fintech (Teknologi Finansial) legal berbasis pinjaman manakah yang peruntukan model bisnisnya didesain sangat cocok untuk menyelamatkan dan mendanai UMKM produktif milik Pak RT ini dengan asas rekam jejak digital (skoring tanpa agunan)?",
+        options: [
+          { key: "A", text: "Peer to Peer (P2P) Lending Produktif Legal." },
+          { key: "B", text: "Agen Wealth Management Reksa Dana." },
+          { key: "C", text: "Perusahaan Pembiayaan Kendaraan Bermotor (Automotive Leasing)." },
+          { key: "D", text: "Otoritas Jasa Keuangan Regional Terpadu." },
+          { key: "E", text: "Pembukaan Akun Broker Valuta Asing Cepat (Forex Account)." }
+        ],
+        correct: "A",
+        explanation: "P2P Lending (Pinjam Meminjam Uang Berbasis Teknologi Informasi) menghubungkan pendana (lender) dan peminjam (borrower) secara daring. Untuk jenis P2P Lending produktif bagi UMKM, teknologi fintech menutupi kelemahan absennya agunan fisik dengan algoritma credit scoring canggih dari rekam jejak digital."
+      }
+    ];
+
+    // --- DATA SOAL URAIAN EKONOMI (5 SOAL) ---
+    const essaysData = [
+      {
+        id: 1,
+        category: "Bank Indonesia vs OJK",
+        question: "Jelaskan perbedaan utama tugas dan wewenang antara Bank Indonesia (BI) dan Otoritas Jasa Keuangan (OJK)!",
+        answerHTML: "<p><strong>Bank Indonesia (BI):</strong> Bertugas mencapai dan memelihara kestabilan nilai rupiah melalui kebijakan moneter, menjaga kelancaran sistem pembayaran, dan stabilitas sistem keuangan makro.<br/><strong>Otoritas Jasa Keuangan (OJK):</strong> Bertugas menyelenggarakan sistem pengaturan dan pengawasan yang terintegrasi terhadap keseluruhan kegiatan di sektor jasa keuangan (sektor Perbankan, Pasar Modal, dan Industri Keuangan Non-Bank) secara mikro.</p>"
+      },
+      {
+        id: 2,
+        category: "Jenis Uang",
+        question: "Uang yang beredar di masyarakat dibagi menjadi Uang Kartal dan Uang Giral. Jelaskan perbedaan keduanya beserta contoh masing-masing!",
+        answerHTML: "<ul class='list-disc pl-5 space-y-1'><li><strong>Uang Kartal:</strong> Uang yang diterbitkan oleh Bank Sentral (BI) dan wajib diterima masyarakat sebagai alat pembayaran sah. Contoh: Uang kertas dan uang logam.</li><li><strong>Uang Giral:</strong> Uang atau tagihan yang diterbitkan oleh Bank Umum yang dapat digunakan sewaktu-waktu sebagai alat pembayaran. Contoh: Cek, Bilyet Giro, dan Telegrafic Transfer.</li></ul>"
+      },
+      {
+        id: 3,
+        category: "Lembaga Keuangan Bukan Bank",
+        question: "Apa tujuan utama dari kegiatan Asuransi dan apa yang dimaksud dengan 'Premi' serta 'Klaim'?",
+        answerHTML: "<p><strong>Tujuan Asuransi:</strong> Mengalihkan atau membagi risiko kerugian finansial yang mungkin terjadi di masa depan dari tertanggung (nasabah) kepada penanggung (perusahaan asuransi).<br/><br/><strong>Premi:</strong> Sejumlah uang yang wajib dibayarkan oleh nasabah kepada perusahaan asuransi secara berkala.<br/><strong>Klaim:</strong> Tuntutan ganti rugi yang diajukan nasabah kepada perusahaan asuransi sesuai dengan kerugian yang ditanggung dalam polis.</p>"
+      },
+      {
+        id: 4,
+        category: "Perbankan",
+        question: "Jelaskan letak perbedaan operasional antara Bank Konvensional dan Bank Syariah!",
+        answerHTML: "<p><strong>Bank Konvensional:</strong> Menjalankan usahanya dengan prinsip memberikan keuntungan melalui penerapan <em>Sistem Bunga</em> (interest rate) baik untuk simpanan maupun pinjaman.<br/><br/><strong>Bank Syariah:</strong> Menjalankan usahanya berlandaskan prinsip hukum Islam/Syariah, tidak menggunakan sistem bunga (riba), melainkan menggunakan sistem <em>Bagi Hasil</em> (Nisbah), Margin Keuntungan, atau Biaya Sewa (Ijarah).</p>"
+      },
+      {
+        id: 5,
+        category: "Sistem Pembayaran",
+        question: "Masyarakat masa kini perlahan beralih ke pembayaran digital (Less Cash Society). Sebutkan masing-masing 2 manfaat dan 2 tantangan/risiko dari transisi tersebut!",
+        answerHTML: "<p><strong>Manfaat:</strong><br/>1. Transaksi menjadi lebih cepat, praktis, dan higienis.<br/>2. Jejak transaksi tercatat dengan transparan, mencegah peredaran uang palsu.<br/><br/><strong>Tantangan/Risiko:</strong><br/>1. Ancaman kejahatan siber (cybercrime) seperti skimming, phising, atau peretasan data.<br/>2. Ketergantungan pada jaringan internet dan infrastruktur teknologi di pelosok daerah.</p>"
+      }
+    ];
+
+    // --- STATE VARIABLES ---
+    let currentQIndex = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let isAnswered = false;
+    let showEssayAnswer = false;
+
+    // --- DOM ELEMENTS ---
+    const screens = {
+      start: document.getElementById('screen-start'),
+      quiz: document.getElementById('screen-quiz'),
+      result: document.getElementById('screen-result'),
+      essay: document.getElementById('screen-essay')
+    };
+
+    // Quiz Elements
+    const elCategory = document.getElementById('quiz-category');
+    const elProgressText = document.getElementById('quiz-progress-text');
+    const elProgressBar = document.getElementById('quiz-progress-bar');
+    
+    const elStimulusContainer = document.getElementById('quiz-stimulus-container');
+    const elStimulus = document.getElementById('quiz-stimulus');
+    
+    const elQuestion = document.getElementById('quiz-question');
+    const elOptions = document.getElementById('quiz-options');
+    const elFeedbackContainer = document.getElementById('quiz-feedback-container');
+    const elFeedbackBox = document.getElementById('quiz-feedback-box');
+    const elFeedbackIcon = document.getElementById('quiz-feedback-icon');
+    const elFeedbackTitle = document.getElementById('quiz-feedback-title');
+    const elFeedbackText = document.getElementById('quiz-feedback-text');
+    const elNextBtn = document.getElementById('quiz-next-btn');
+
+    // Result Elements
+    const elResultScore = document.getElementById('result-score');
+    const elResultCorrect = document.getElementById('result-correct');
+    const elResultTotal = document.getElementById('result-total');
+    const elResultMessage = document.getElementById('result-message');
+    const elResultCircle = document.getElementById('result-circle');
+
+    // Essay Elements
+    const elEssayContainer = document.getElementById('essay-container');
+    const elEssayToggleBtn = document.getElementById('essay-toggle-btn');
+
+    // --- FUNCTIONS ---
+    function showScreen(screenName) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[screenName].classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      selectedAnswer = null;
+      isAnswered = false;
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questionsData[currentQIndex];
+      const progressPercent = ((currentQIndex + 1) / questionsData.length) * 100;
+
+      elCategory.textContent = q.category;
+      elProgressText.textContent = `Soal ${currentQIndex + 1} / ${questionsData.length}`;
+      elProgressBar.style.width = `${progressPercent}%`;
+      
+      // Show stimulus box if available
+      if (q.stimulus && q.stimulus.trim() !== '') {
+        elStimulusContainer.classList.remove('hidden');
+        elStimulus.textContent = q.stimulus;
+      } else {
+        elStimulusContainer.classList.add('hidden');
+      }
+      
+      elQuestion.textContent = q.question;
+      
+      elNextBtn.innerHTML = currentQIndex === questionsData.length - 1 
+        ? `Selesaikan Pilihan Ganda <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`
+        : `Soal Berikutnya <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+
+      renderOptions();
+      elFeedbackContainer.classList.add('hidden');
+    }
+
+    function renderOptions() {
+      const q = questionsData[currentQIndex];
+      elOptions.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        
+        let btnClass = "w-full text-left p-4 rounded-xl border border-slate-600 bg-slate-700/40 hover:bg-teal-600/20 transition duration-200 flex items-start gap-4";
+        let letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-slate-600 text-white flex items-center justify-center font-bold text-sm";
+        
+        if (!isAnswered) {
+          btn.style.cursor = "pointer";
+          btn.onclick = () => selectOption(opt.key);
+        } else {
+          btn.disabled = true;
+          btnClass = "w-full text-left p-4 rounded-xl border flex items-start gap-4 opacity-60";
+          
+          if (opt.key === q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm";
+          } else if (opt.key === selectedAnswer && selectedAnswer !== q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-rose-500 bg-rose-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm";
+          }
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${letterClass}">${opt.key}</span>
+          <span class="pt-1 text-slate-200">${opt.text}</span>
+        `;
+        elOptions.appendChild(btn);
+      });
+    }
+
+    function selectOption(key) {
+      if (isAnswered) return;
+      isAnswered = true;
+      selectedAnswer = key;
+
+      const q = questionsData[currentQIndex];
+      const isCorrect = (key === q.correct);
+
+      if (isCorrect) score++;
+
+      renderOptions(); // Re-render to show colors
+      showFeedback(isCorrect, q.explanation);
+    }
+
+    function showFeedback(isCorrect, explanation) {
+      elFeedbackContainer.classList.remove('hidden');
+      
+      if (isCorrect) {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-emerald-900/30 border-emerald-500/50 text-emerald-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Jawaban Kamu Tepat!";
+      } else {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-rose-900/30 border-rose-500/50 text-rose-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Jawaban Kamu Kurang Tepat";
+      }
+
+      elFeedbackText.innerHTML = `<strong class="font-semibold">Pembahasan:</strong> ${explanation}`;
+    }
+
+    function handleNextQuestion() {
+      if (currentQIndex < questionsData.length - 1) {
+        currentQIndex++;
+        selectedAnswer = null;
+        isAnswered = false;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function showResultScreen() {
+      const total = questionsData.length;
+      const finalScore = Math.round((score / total) * 100);
+      
+      elResultScore.textContent = finalScore;
+      elResultCorrect.textContent = score;
+      elResultTotal.textContent = total;
+      
+      elResultCircle.setAttribute('stroke-dasharray', `${finalScore}, 100`);
+
+      if (finalScore >= 80) {
+        elResultMessage.textContent = "Luar biasa! Pemahaman ekonomimu sangat mantap.";
+      } else if (finalScore >= 60) {
+        elResultMessage.textContent = "Kerja bagus! Sedikit lagi menguasai materi keuangan ini.";
+      } else {
+        elResultMessage.textContent = "Terus semangat belajar! Yuk pelajari lagi materi Lembaga Keuangan dan Sistem Pembayaran.";
+      }
+
+      showScreen('result');
+    }
+
+    function goToEssay() {
+      showEssayAnswer = false;
+      renderEssays();
+      showScreen('essay');
+    }
+
+    function renderEssays() {
+      elEssayToggleBtn.textContent = showEssayAnswer ? 'Sembunyikan Kunci Jawaban' : 'Lihat Kunci Jawaban';
+      elEssayContainer.innerHTML = '';
+
+      essaysData.forEach((essay, index) => {
+        const div = document.createElement('div');
+        div.className = "bg-slate-800 border border-slate-700 rounded-xl p-6 md:p-8 shadow-md";
+        
+        let answerBlock = '';
+        if (showEssayAnswer) {
+          answerBlock = `
+            <div class="mt-6 p-5 bg-teal-900/20 border border-teal-500/30 rounded-lg animate-fade-in-up">
+              <h4 class="font-bold text-teal-300 mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Referensi Jawaban:
+              </h4>
+              <div class="text-slate-300 text-sm md:text-base space-y-2">
+                ${essay.answerHTML}
+              </div>
+            </div>
+          `;
+        }
+
+        div.innerHTML = `
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-teal-300">
+              ${index + 1}
+            </div>
+            <div class="w-full">
+              <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-2 block">${essay.category}</span>
+              <p class="text-lg leading-relaxed text-slate-100 whitespace-pre-wrap">${essay.question}</p>
+              
+              <div class="mt-4">
+                <textarea class="w-full bg-slate-900 border border-slate-600 rounded-lg p-4 text-slate-200 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 placeholder-slate-500 min-h-[120px]" placeholder="Ketik jawaban kamu di sini untuk latihan mandiri..."></textarea>
+              </div>
+              
+              ${answerBlock}
+            </div>
+          </div>
+        `;
+        
+        elEssayContainer.appendChild(div);
+      });
+    }
+
+    function toggleEssayAnswers() {
+      showEssayAnswer = !showEssayAnswer;
+      renderEssays();
+    }
+
+    function goHome() {
+      showScreen('start');
+    }
+  </script>
+</body>
+</html>
